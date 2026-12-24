@@ -2,5 +2,13 @@ name = "goal"
 version = "0.1.0"
 description = "Go UI plugin owning the /goal command and the session goal sidebar panel."
 entry = "automata-plugin-goal"
+manifest_version = 2
+
+[ui.tui]
 capabilities = ["ui:pane", "ui:control", "ui:keys"]
-targets = ["tui", "web", "gui"]
+
+[ui.web]
+capabilities = ["ui:pane", "ui:control", "ui:keys"]
+
+[ui.gui]
+capabilities = ["ui:pane", "ui:control", "ui:keys"]
