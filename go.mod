@@ -1,5 +1,5 @@
-module github.com/Automata-Harness/replen-plugin-goal
+module github.com/replen-harness/replen-plugin-goal
 
 go 1.22
 
-require github.com/Automata-Harness/replen-plugin-sdk v0.1.0-private
+require github.com/replen-harness/replen-plugin-sdk v0.1.0-private

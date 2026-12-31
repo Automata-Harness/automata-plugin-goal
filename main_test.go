@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/Automata-Harness/replen-plugin-sdk"
+	"github.com/replen-harness/replen-plugin-sdk"
 )
 
 func callHandle(t *testing.T, method string, params any) (any, error) {
