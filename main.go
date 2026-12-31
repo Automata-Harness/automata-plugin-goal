@@ -8,12 +8,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Automata-Harness/automata-plugin-sdk"
+	"github.com/Automata-Harness/replen-plugin-sdk"
 )
 
 func register() map[string]any {
 	return map[string]any{
-		"name":    "automata-goal",
+		"name":    "replen-goal",
 		"version": "0.1.0",
 		"panes": []map[string]any{
 			{"id": "goal", "title": "Goal"},
@@ -23,7 +23,7 @@ func register() map[string]any {
 		},
 		"keybindings": []map[string]any{
 			{
-				"id": "automata-goal.command", "label": "Run /goal",
+				"id": "replen-goal.command", "label": "Run /goal",
 				"keys": []string{"/goal"}, "context": "global",
 			},
 		},
@@ -181,7 +181,7 @@ func sidebarPanels(goal map[string]any) []map[string]any {
 		})
 	}
 	return []map[string]any{{
-		"id": "goal", "title": "Goal", "plugin": "automata-goal", "items": items,
+		"id": "goal", "title": "Goal", "plugin": "replen-goal", "items": items,
 	}}
 }
 
@@ -297,7 +297,7 @@ func handle(method string, raw json.RawMessage) (any, error) {
 			Context map[string]any `json:"context"`
 		}
 		_ = json.Unmarshal(raw, &params)
-		if params.ID == "automata-goal.command" || params.ID == "goal.command" {
+		if params.ID == "replen-goal.command" || params.ID == "goal.command" {
 			args, _ := params.Context["args"].(string)
 			return map[string]any{
 				"ok":      true,
