@@ -1,7 +1,7 @@
-name = "automata-goal"
+name = "replen-goal"
 version = "0.1.0"
-description = "Automata Goal plugin owning the /goal command and the session goal sidebar panel."
-entry = "automata-plugin-goal"
+description = "Replen Goal plugin owning the /goal command and the session goal sidebar panel."
+entry = "replen-plugin-goal"
 manifest_version = 2
 
 [ui.tui]

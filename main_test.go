@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/Automata-Harness/automata-plugin-sdk"
+	"github.com/Automata-Harness/replen-plugin-sdk"
 )
 
 func callHandle(t *testing.T, method string, params any) (any, error) {
@@ -52,7 +52,7 @@ func TestDescribeRendersGoalSidebarPanel(t *testing.T) {
 		t.Fatalf("expected one panel, got %d", len(panels))
 	}
 	panel := panels[0].(map[string]any)
-	if panel["id"] != "goal" || panel["title"] != "Goal" || panel["plugin"] != "automata-goal" {
+	if panel["id"] != "goal" || panel["title"] != "Goal" || panel["plugin"] != "replen-goal" {
 		t.Fatalf("unexpected panel: %#v", panel)
 	}
 	items := panel["items"].([]any)
@@ -126,7 +126,7 @@ func TestGoalCommandParsesEveryForm(t *testing.T) {
 
 func TestCommandActionReturnsGoalEffect(t *testing.T) {
 	result, err := callHandle(t, "ui.action", map[string]any{
-		"id": "automata-goal.command", "context": map[string]any{"args": "pause"},
+		"id": "replen-goal.command", "context": map[string]any{"args": "pause"},
 	})
 	if err != nil {
 		t.Fatalf("action: %v", err)
