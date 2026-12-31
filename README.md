@@ -1,6 +1,6 @@
-# automata-plugin-goal
+# replen-plugin-goal
 
-Automata Goal Go UI plugin owning the `/goal` command and the session goal sidebar panel across the TUI, Web and GUI surfaces.
+Replen Goal Go UI plugin owning the `/goal` command and the session goal sidebar panel across the TUI, Web and GUI surfaces.
 
 ## Status
 
@@ -13,10 +13,10 @@ Prerequisites: Go 1.22. From a fresh clone:
 ```sh
 bash scripts/bootstrap-dev.sh
 go test ./...
-go build -o /tmp/automata-plugin-goal .
+go build -o /tmp/replen-plugin-goal .
 ```
 
-`bootstrap-dev.sh` clones the pinned `automata-plugin-sdk` sibling listed in `deps.toml` and installs the commit hook.
+`bootstrap-dev.sh` clones the pinned `replen-plugin-sdk` sibling listed in `deps.toml` and installs the commit hook.
 
 ## Package layout
 
@@ -25,17 +25,17 @@ go build -o /tmp/automata-plugin-goal .
 | `main.go`                                   | Plugin entrypoint; registers the Goal pane, control and `/goal` keybinding, and handles `plugin.register`, `ui.control`, `ui.pane`, `ui.action` and `plugin.shutdown` through `sdk.Serve` |
 | `plugin.toml`                               | Manifest v2 declaring TUI, Web and GUI pane, control and keys capabilities                                                                                                                |
 | `main_test.go`, `manifest_contract_test.go` | Goal panel, command parsing and manifest v2 contract tests                                                                                                                                |
-| `deps.toml`                                 | Pinned `automata-plugin-sdk` commit used by bootstrap                                                                                                                                     |
+| `deps.toml`                                 | Pinned `replen-plugin-sdk` commit used by bootstrap                                                                                                                                       |
 
 ## Quickstart
 
 Build the plugin, place it and its manifest in a workspace layer, and validate it:
 
 ```sh
-go build -o /tmp/automata-plugin-goal .
-mkdir -p .automata/plugins/automata-goal
-cp plugin.toml /tmp/automata-plugin-goal .automata/plugins/automata-goal/
-automata extensions plugins validate --root .
+go build -o /tmp/replen-plugin-goal .
+mkdir -p .replen/plugins/replen-goal
+cp plugin.toml /tmp/replen-plugin-goal .replen/plugins/replen-goal/
+replen extensions plugins validate --root .
 ```
 
 The plugin implements `/goal <objective>`, `/goal set [--tokens N] [--turns N] <objective>`, `/goal status`, `/goal pause`, `/goal resume`, `/goal complete <evidence>` and `/goal clear`. Its sidebar panel renders the objective, token budget, turn budget and completion evidence.
@@ -43,7 +43,7 @@ The plugin implements `/goal <objective>`, `/goal set [--tokens N] [--turns N] <
 ## Documentation
 
 - Plugin contract and manifest: [plugin.toml](plugin.toml), [main.go](main.go)
-- Umbrella docs: [plugin authoring](../automata/docs/plugin-authoring.md), [extensions](../automata/docs/extensions.md), [install](../automata/docs/install.md), [clients](../automata/docs/clients.md)
+- Umbrella docs: [plugin authoring](../replen/docs/plugin-authoring.md), [extensions](../replen/docs/extensions.md), [install](../replen/docs/install.md), [clients](../replen/docs/clients.md)
 
 ## Contributing
 
