@@ -23,8 +23,8 @@ go build -o /tmp/replen-plugin-goal .
 | File                                        | Contents                                                                                                                                                                                  |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `main.go`                                   | Plugin entrypoint; registers the Goal pane, control and `/goal` keybinding, and handles `plugin.register`, `ui.control`, `ui.pane`, `ui.action` and `plugin.shutdown` through `sdk.Serve` |
-| `plugin.toml`                               | Manifest v2 declaring TUI, Web and GUI pane, control and keys capabilities                                                                                                                |
-| `main_test.go`, `manifest_contract_test.go` | Goal panel, command parsing and manifest v2 contract tests                                                                                                                                |
+| `plugin.toml`                               | Manifest declaring TUI, Web and GUI pane, control and keys capabilities                                                                                                                |
+| `main_test.go`, `manifest_contract_test.go` | Goal panel, command parsing and manifest contract tests                                                                                                                                |
 | `deps.toml`                                 | Pinned `replen-plugin-sdk` commit used by bootstrap                                                                                                                                       |
 
 ## Quickstart
